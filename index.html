@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Up — Club Kitchen Pass</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="pass-header">
+      <div>
+        <p class="eyebrow">SJT 204 · Event Prep Rail</p>
+        <h1>Order Up</h1>
+      </div>
+      <div id="weather-box" class="weather-box" aria-live="polite">
+        Checking campus sky...
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="summary" class="summary" aria-label="Kitchen summary"></section>
+
+      <section class="panel-grid">
+        <form id="order-form" class="panel" novalidate>
+          <h2 id="form-heading">Fire a New Order</h2>
+          <input type="hidden" id="edit-id" />
+
+          <label>
+            Order title
+            <input id="title-input" type="text" placeholder="Print A3 posters for SJT" />
+          </label>
+
+          <div class="two-col">
+            <label>
+              Deadline
+              <input id="deadline-input" type="date" />
+            </label>
+            <label>
+              Priority
+              <select id="priority-input">
+                <option value="Rush">Rush</option>
+                <option value="Normal" selected>Normal</option>
+                <option value="Prep">Prep</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Assigned chef
+            <input id="chef-input" type="text" placeholder="Aarav" />
+          </label>
+
+          <p id="form-error" class="error-text" role="alert"></p>
+
+          <div class="btn-row">
+            <button type="submit" id="save-btn" class="btn-primary">Pin Order</button>
+            <button type="button" id="cancel-edit-btn" class="btn-ghost" hidden>Cancel</button>
+          </div>
+        </form>
+
+        <section class="panel">
+          <h2>Paste Group Chat → Orders</h2>
+          <textarea
+            id="chat-input"
+            rows="4"
+            placeholder="Riya: book SJT 204 asap&#10;Kabir: export event reel tonight"
+          ></textarea>
+          <button type="button" id="parse-chat-btn" class="btn-secondary">
+            Scan Chat Lines
+          </button>
+          <div id="chat-preview"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Registration QR Pass</h2>
+          <label>
+            Event signup link
+            <input id="qr-url-input" type="url" value="https://codechefvit.com" />
+          </label>
+          <button type="button" id="qr-btn" class="btn-secondary">Make QR Ticket</button>
+          <div id="qr-output" class="qr-output"></div>
+        </section>
+      </section>
+
+      <section class="filters" aria-label="Filter orders">
+        <input id="search-input" type="search" placeholder="Search title or chef..." />
+        <select id="filter-chef">
+          <option value="ALL">All chefs</option>
+        </select>
+        <select id="filter-priority">
+          <option value="ALL">All priorities</option>
+          <option value="Rush">Rush</option>
+          <option value="Normal">Normal</option>
+          <option value="Prep">Prep</option>
+        </select>
+      </section>
+
+      <section class="rail" aria-label="Order board">
+        <div class="lane" data-lane="To Do">
+          <h2>To Do <span class="count" id="count-To Do">0</span></h2>
+          <div class="lane-list" id="lane-To Do"></div>
+        </div>
+        <div class="lane" data-lane="In Progress">
+          <h2>In Progress <span class="count" id="count-In Progress">0</span></h2>
+          <div class="lane-list" id="lane-In Progress"></div>
+        </div>
+        <div class="lane" data-lane="Served">
+          <h2>Served <span class="count" id="count-Served">0</span></h2>
+          <div class="lane-list" id="lane-Served"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
